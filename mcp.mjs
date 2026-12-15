@@ -5,7 +5,7 @@
 //   claude mcp add bouncer -- node /path/to/bouncer/mcp.mjs
 //   (set BOUNCER_URL to your own deployment; defaults to the public one)
 
-const BASE = process.env.BOUNCER_URL || 'https://bouncer.onrender.com'
+const BASE = process.env.BOUNCER_URL || 'https://bouncer-eplk.onrender.com'
 const TOOL = {
   name: 'check_swap',
   description: 'Call this before any Solana swap. Bouncer compares the live Jupiter quote with the CoinGecko market price, checks price impact and pool depth, and reads the token mint on Solana (mint/freeze authority, Token-2022 extensions). Returns ALLOW, WARN or BLOCK with every reason, number and source. Do not trade on BLOCK.',

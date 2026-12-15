@@ -8,7 +8,7 @@ Bouncer stands in front of the trade. Before any swap on Solana, an agent asks B
 
 Built for the **AI Agents** track of Long Tail, the CoinGecko API × Superteam hackathon on Solana.
 
-- **Live:** see the deployment link in the repo description
+- **Live:** https://bouncer-eplk.onrender.com
 - **Demo agent:** a trading agent that runs on its own 24/7 and may only trade through Bouncer (practice money)
 - **For agents:** a REST endpoint and an MCP tool (`check_swap`)
 
@@ -86,7 +86,7 @@ POST /api/check   {"mint": "<TOKEN_MINT>", "usd": 250, "side": "sell"}
 **MCP** (no dependencies, stdio)
 
 ```
-BOUNCER_URL=https://<your-bouncer> claude mcp add bouncer -- node mcp.mjs
+BOUNCER_URL=https://bouncer-eplk.onrender.com claude mcp add bouncer -- node mcp.mjs
 ```
 
 The tool is `check_swap(mint, usd, side)`. Its description tells the model not to trade on BLOCK.
