@@ -17,11 +17,12 @@
       const pl = a.total - a.start
       $('#book').innerHTML = `<div><small>Practice cash</small><b>${usd(a.cash)}</b></div><div><small>Total value</small><b>${usd(a.total)}</b></div><div><small>vs $10,000 start</small><b class="${pl >= 0 ? 'up' : 'down'}">${pl >= 0 ? '+' : '−'}${usd(Math.abs(pl))}</b></div><div><small>Checks every</small><b>${Math.round(a.every / 60)} min</b></div>` +
         (a.positions.length ? `<div class="pos">Holding: ${a.positions.map((p) => `<span><b>$${esc(p.symbol)}</b> ${usd(p.cost)} → ${usd(p.value)} <span class="${(p.pnl || 0) >= 0 ? 'up' : 'down'}">${p.pnl == null ? '' : `${p.pnl >= 0 ? '+' : '−'}${usd(Math.abs(p.pnl))}`}</span></span>`).join('')}</div>` : '')
-      if (a.log.length) $('#feed').innerHTML = a.log.slice(0, 30).map((e) => `<li>
+      const seenIds = live.seen || (live.seen = new Set()); const first = !seenIds.size
+      if (a.log.length) $('#feed').innerHTML = a.log.slice(0, 30).map((e) => { const id = e.at + e.symbol; const isNew = !first && !seenIds.has(id); seenIds.add(id); return `<li class="${isNew ? 'new' : ''}">
         <div class="fh">${badge(e.verdict)}<span class="sym">${e.kind === 'error' ? 'Agent' : `${e.kind === 'sell' ? 'Sell' : 'Buy'} ${usd(e.usd)} of $${esc(e.symbol || '?')}`}</span><span class="when">${ago(e.at)}</span></div>
         <p class="thought">Agent: “${esc(e.thought)}”</p>
         <p class="sum">${esc(e.summary)}</p>${e.done ? `<p class="done">→ ${esc(e.done)}</p>` : ''}
-        ${e.checks?.length ? `<details><summary>${e.checks.length} checks and their sources</summary>${checkList(e.checks)}</details>` : ''}</li>`).join('')
+        ${e.checks?.length ? `<details><summary>${e.checks.length} checks and their sources</summary>${checkList(e.checks)}</details>` : ''}</li>` }).join('')
       else if (!a.on) $('#feed').innerHTML = '<li class="empty">The demo agent is switched off on this server.</li>'
     } catch { $('#pulse').textContent = 'offline' }
   }
@@ -42,6 +43,7 @@
       $('#result').innerHTML = `<div class="res"><div class="big">${badge(j.verdict)}<h3>${side === 'buy' ? 'Buy' : 'Sell'} ${usd(j.usd)} of $${esc(j.token.symbol)}</h3></div>
         <p class="sum">${esc(j.summary)}</p>${checkList(j.checks)}
         <p class="foot2">${esc(j.sources)} · checked in ${(j.ms / 1000).toFixed(1)}s · ${new Date(j.at).toLocaleTimeString()}</p></div>`
+      window.zoomReveal?.()
     } catch (err) { $('#result').innerHTML = `<div class="res"><p class="sum">${esc(err.message)}</p></div>` }
     finally { go.disabled = false; go.textContent = 'Check' }
   }
