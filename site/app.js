@@ -13,7 +13,7 @@
     try {
       const r = await fetch('/api/agent'); const a = await r.json()
       const n = a.counts.ALLOW + a.counts.WARN + a.counts.BLOCK
-      $('#sChecked').textContent = n; $('#sAllow').textContent = a.counts.ALLOW; $('#sWarn').textContent = a.counts.WARN; $('#sBlock').textContent = a.counts.BLOCK
+      $('#sChecked').textContent = n; $('#sAllow').textContent = a.counts.ALLOW; $('#sWarn').textContent = a.counts.WARN; $('#sBlock').textContent = a.counts.BLOCK; const b2 = $('#sBlock2'); if (b2) b2.textContent = a.counts.BLOCK
       const pl = a.total - a.start
       $('#book').innerHTML = `<div><small>Practice cash</small><b>${usd(a.cash)}</b></div><div><small>Total value</small><b>${usd(a.total)}</b></div><div><small>vs $10,000 start</small><b class="${pl >= 0 ? 'up' : 'down'}">${pl >= 0 ? '+' : '−'}${usd(Math.abs(pl))}</b></div><div><small>Checks every</small><b>${Math.round(a.every / 60)} min</b></div>` +
         (a.positions.length ? `<div class="pos">Holding: ${a.positions.map((p) => `<span><b>$${esc(p.symbol)}</b> ${usd(p.cost)} → ${usd(p.value)} <span class="${(p.pnl || 0) >= 0 ? 'up' : 'down'}">${p.pnl == null ? '' : `${p.pnl >= 0 ? '+' : '−'}${usd(Math.abs(p.pnl))}`}</span></span>`).join('')}</div>` : '')

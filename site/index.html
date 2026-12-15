@@ -3,67 +3,79 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bouncer · the check every AI trade passes first</title>
 <meta name="description" content="Before an AI agent swaps on Solana, Bouncer checks the quote against CoinGecko's market price, the pool depth and the token's mint on Solana. ALLOW, WARN or BLOCK, with every reason sourced.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230C0B0A'/%3E%3Crect x='6' y='9' width='3' height='16' rx='1.5' fill='%23E9B949'/%3E%3Crect x='23' y='9' width='3' height='16' rx='1.5' fill='%23E9B949'/%3E%3Cpath d='M8 12 Q16 22 24 12' fill='none' stroke='%23C8302F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E0E0E'/%3E%3Crect x='6' y='9' width='3' height='16' rx='1.5' fill='%23E9B949'/%3E%3Crect x='23' y='9' width='3' height='16' rx='1.5' fill='%23E9B949'/%3E%3Cpath d='M8 12 Q16 22 24 12' fill='none' stroke='%23C8302F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-logo"><svg class="bigrope" viewBox="0 0 200 120"><rect class="post l" x="14" y="18" width="14" height="96" rx="7"/><rect class="post r" x="172" y="18" width="14" height="96" rx="7"/><circle class="knob l" cx="21" cy="16" r="11"/><circle class="knob r" cx="179" cy="16" r="11"/><path class="cord" d="M24 36 Q100 104 176 36" pathLength="1"/></svg><div class="wm">BOUNCER</div></div>
 </div>
-<header class="top">
+
+<header class="top" id="top">
   <a class="brand" href="#"><svg class="rope" viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="3" width="4" height="24" rx="2"/><rect x="34" y="3" width="4" height="24" rx="2"/><circle cx="4" cy="3.5" r="3"/><circle cx="36" cy="3.5" r="3"/><path d="M5 8 Q20 22 35 8"/></svg><span>BOUNCER</span></a>
   <nav><a href="#live">Live agent</a><a href="#check">Check a swap</a><a href="#build">For builders</a><a href="#rules">Rules</a></nav>
+  <a class="pill" href="#check">Check a swap</a>
 </header>
 
 <section class="hero">
   <p class="eyebrow drop">For AI agents that trade on Solana</p>
-  <h1 class="stagger">Introducing Bouncer</h1>
-  <p class="sub drop">Every AI trade passes the door first. ALLOW, WARN or BLOCK, before the swap, with every reason sourced.</p>
-  <div class="ctas drop"><a class="btn gold" href="#live">Watch it decide</a><a class="btn" href="#check">Check a swap</a></div>
-  <div class="stats drop" id="stats">
-    <div><small>Checked</small><b id="sChecked">0</b></div>
-    <div><small>Allowed</small><b class="t-allow" id="sAllow">0</b></div>
-    <div><small>Warned</small><b class="t-warn" id="sWarn">0</b></div>
-    <div><small>Blocked</small><b class="t-block" id="sBlock">0</b></div>
+  <h1 class="hero-h"><span class="line"><span>Every AI trade</span></span><span class="line"><span>passes the door</span></span><span class="line"><span><i>first.</i></span></span></h1>
+  <p class="sub drop">Before an agent swaps, Bouncer checks the quote, the pool and the token itself, then lets it in or doesn't.</p>
+  <div class="hero-row drop">
+    <a class="btn ink" href="#live">Watch it decide</a>
+    <div class="counter"><b id="sChecked">0</b><span>trades checked by the live agent</span></div>
+    <div class="counter"><b class="t-block" id="sBlock">0</b><span>blocked</span></div>
   </div>
-  <div class="deck-wrap"><div class="deck" id="deck"></div></div>
-  <p class="deck-note">Example cards. Every real check is read live from CoinGecko, Jupiter and Solana.</p>
+  <div class="scrollcue drop">Scroll</div>
+  <svg class="hero-rope" viewBox="0 0 200 130" aria-hidden="true"><rect class="post" x="14" y="18" width="14" height="108" rx="7"/><rect class="post" x="172" y="18" width="14" height="108" rx="7"/><circle class="knob" cx="21" cy="16" r="11"/><circle class="knob" cx="179" cy="16" r="11"/><path class="cord" d="M24 36 Q100 104 176 36"/></svg>
 </section>
 
-<section class="sec why" id="why">
-  <p class="eyebrow fade" data-on="view">The problem</p>
-  <h2 class="stagger big" data-on="view">AI agents swap blind.</h2>
-  <div class="trio">
-    <div class="card fade" data-on="view"><span class="n">01</span><h4>A bad quote</h4><p>The swap pays 6% over the market price, and the agent never compares.</p></div>
-    <div class="card fade" data-on="view"><span class="n">02</span><h4>A $3K pool</h4><p>A $500 buy moves the price 15%, and getting out costs the same again.</p></div>
-    <div class="card fade" data-on="view"><span class="n">03</span><h4>A rug switch</h4><p>The creator can still mint more, or freeze every holder so nobody can sell.</p></div>
-  </div>
-  <p class="lead center fade" data-on="view">A careful human checks these. An agent doesn't. <b>Bouncer does, for every trade, before it happens.</b></p>
-</section>
-
-<section class="sec" id="live">
-  <div class="head"><h2 class="stagger" data-on="view">Live: a trading agent, guarded</h2><span class="dot" id="pulse">live</span></div>
-  <p class="lead fade" data-on="view">This demo agent runs on its own around the clock. It wants to buy whatever is trending on Solana, but it may only trade through Bouncer: <b>ALLOW</b> buys full size, <b>WARN</b> buys half, <b>BLOCK</b> buys nothing. Fills use the real Jupiter quote. <b>Practice money only.</b></p>
-  <div class="book" id="book"></div>
-  <ol class="feed" id="feed"><li class="empty">The agent's first trade attempt shows up here within a few minutes of the server starting.</li></ol>
-</section>
-
-<section class="sec" id="check">
-  <h2 class="stagger" data-on="view">Check a swap</h2>
-  <p class="lead">What an agent would ask before trading. Paste a Solana token, pick a size.</p>
-  <form id="form" class="form">
-    <input id="mint" placeholder="Solana token address" autocomplete="off" spellcheck="false" required>
-    <div class="row">
-      <label class="amt">$<input id="usd" type="number" inputmode="decimal" min="1" max="1000000" step="any" value="250"></label>
-      <div class="seg" id="side"><button type="button" data-s="buy" class="on">Buy</button><button type="button" data-s="sell">Sell</button></div>
-      <button class="btn gold" id="go">Check</button>
+<section class="story" id="story">
+  <div class="stage">
+    <div class="flash" id="flash"></div>
+    <p class="story-cap" id="cap">An agent wants to buy $500 of $MOON.</p>
+    <div class="ticket" id="ticket">
+      <div class="t-head"><span class="t-coin" id="tCoin">M</span><div><b id="tTitle">Buy $500 · $MOON</b><small>agent wallet → Jupiter</small></div></div>
+      <ul class="t-rows" id="tRows"></ul>
+      <div class="stamp" id="stamp">BLOCK</div>
     </div>
-  </form>
-  <div id="result" class="zoom"></div>
+    <p class="story-note">Example trades. Real checks run live below.</p>
+  </div>
 </section>
 
-<section class="sec" id="build">
-  <h2 class="stagger" data-on="view">Put Bouncer in front of your agent</h2>
-  <p class="lead">One call before every swap. If the verdict is BLOCK, don't trade.</p>
+<section class="blocks">
+  <div class="cb allow" data-on="view"><span class="cb-k">01</span><h3>ALLOW</h3><p>Fair price, deep pool, nothing hidden in the token. The agent trades full size.</p></div>
+  <div class="cb warn" data-on="view"><span class="cb-k">02</span><h3>WARN</h3><p>Something is off: a young pool, a transfer fee, a bit too much impact. The agent trades half.</p></div>
+  <div class="cb block" data-on="view"><span class="cb-k">03</span><h3>BLOCK</h3><p>A bad quote, a pool too thin to exit, a creator who can freeze or mint. No trade.</p></div>
+</section>
+
+<section class="dark" id="live">
+  <div class="wrap">
+    <div class="head"><h2 class="stagger" data-on="view">Live. An agent, guarded.</h2><span class="dot" id="pulse">live</span></div>
+    <p class="lead fade" data-on="view">This agent runs on its own around the clock and wants to buy whatever is trending on Solana. It may only trade through Bouncer: <b>ALLOW</b> full size, <b>WARN</b> half, <b>BLOCK</b> nothing. Real Jupiter quotes, real CoinGecko prices, <b>practice money only</b>.</p>
+    <div class="vstats fade" data-on="view"><div><b class="t-allow" id="sAllow">0</b><span>allowed</span></div><div><b class="t-warn" id="sWarn">0</b><span>warned</span></div><div><b class="t-block" id="sBlock2">0</b><span>blocked</span></div></div>
+    <div class="book" id="book"></div>
+    <ol class="feed" id="feed"><li class="empty">The agent's first trade attempt shows up here within a few minutes of the server starting.</li></ol>
+  </div>
+</section>
+
+<section class="checksec" id="check">
+  <p class="eyebrow fade" data-on="view">Try it</p>
+  <h2 class="stagger big" data-on="view">Check a swap.</h2>
+  <form id="form" class="searchbar fade" data-on="view">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+    <input id="mint" placeholder="Paste a Solana token address" autocomplete="off" spellcheck="false" required>
+    <label class="amt">$<input id="usd" type="number" inputmode="decimal" min="1" max="1000000" step="any" value="250"></label>
+    <div class="seg" id="side"><button type="button" data-s="buy" class="on">Buy</button><button type="button" data-s="sell">Sell</button></div>
+    <button class="go" id="go">Check</button>
+  </form>
+  <div id="result"></div>
+</section>
+
+<section class="simple">
+  <h2 class="stagger huge" data-on="view">Just one call.</h2>
+  <p class="lead center fade" data-on="view">Put Bouncer in front of any agent: REST or MCP. If the verdict is BLOCK, don't trade.</p>
+</section>
+<section class="wrap" id="build">
   <div class="code fade" data-on="view"><span class="c">// REST</span>
 <span id="curl">curl "https://YOUR-BOUNCER/api/check?mint=&lt;TOKEN_MINT&gt;&amp;usd=250&amp;side=buy"</span>
 
@@ -77,9 +89,9 @@ claude mcp add bouncer -- node mcp.mjs   <span class="c"># tool: check_swap(mint
     "source": { "label": "Jupiter quote · CoinGecko price", "url": "…" } }, … ] }</div>
 </section>
 
-<section class="sec" id="rules">
+<section class="wrap" id="rules">
   <h2 class="stagger" data-on="view">How it decides</h2>
-  <p class="lead">Fixed rules, no guessing. The worst check sets the verdict.</p>
+  <p class="lead fade" data-on="view">Fixed rules, no guessing. The worst check sets the verdict.</p>
   <table class="rules fade" data-on="view">
     <tr><th>Check</th><th>Data</th><th>Warn</th><th>Block</th></tr>
     <tr><td>Quote vs market</td><td>Jupiter quote vs CoinGecko price</td><td>over 2% worse</td><td>over 5% worse, or no route</td></tr>
@@ -95,7 +107,7 @@ claude mcp add bouncer -- node mcp.mjs   <span class="c"># tool: check_swap(mint
 </section>
 
 <footer class="foot">
-  <div><a class="brand sm" href="#"><svg class="rope" viewBox="0 0 40 28"><rect x="2" y="3" width="4" height="24" rx="2"/><rect x="34" y="3" width="4" height="24" rx="2"/><circle cx="4" cy="3.5" r="3"/><circle cx="36" cy="3.5" r="3"/><path d="M5 8 Q20 22 35 8"/></svg><span>BOUNCER</span></a></div>
+  <div class="bigword">BOUNCER</div>
   <p>Market data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a> · Mint checks on Solana · Quotes by Jupiter · Built by <a href="https://x.com/Tajudeen" target="_blank" rel="noopener">@Tajudeen</a> for Long Tail · Not financial advice.</p>
 </footer>
 <div class="toast" id="toast"></div>
