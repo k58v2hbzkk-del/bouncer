@@ -115,8 +115,9 @@ h2.huge{font-size:clamp(60px,12vw,200px);letter-spacing:-.065em;font-weight:850;
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.stagger .ch,.drop,.fade,.cb h3,.cb p{opacity:1;transform:none;filter:none}.hero-h .line>span{transform:none}.intro{display:none}}
 
 /* 3D lanes */
-.deck-wrap{perspective:1600px;height:560px;margin:30px -12vw 0;-webkit-mask:linear-gradient(transparent,#000 16%,#000 72%,transparent);mask:linear-gradient(transparent,#000 16%,#000 72%,transparent)}
-.deck{transform:rotateX(40deg) rotateZ(-14deg) translateY(var(--sy,0px));transform-style:preserve-3d;display:flex;flex-direction:column;gap:22px;transform-origin:50% 0}
+.deck-fade{position:relative}.deck-fade.drop{transform:none}
+.deck-wrap{-webkit-perspective:1600px;perspective:1600px;height:560px;margin:30px -12vw 0;-webkit-mask:linear-gradient(transparent,#000 16%,#000 72%,transparent);mask:linear-gradient(transparent,#000 16%,#000 72%,transparent)}
+.deck{-webkit-transform:rotateX(40deg) rotateZ(-14deg) translateY(var(--sy,0px));transform:rotateX(40deg) rotateZ(-14deg) translateY(var(--sy,0px));display:flex;flex-direction:column;gap:22px;transform-origin:50% 0}
 .lane{display:flex;gap:22px;width:max-content;animation:lane 60s linear infinite}
 .lane:nth-child(2){animation-duration:76s;animation-direction:reverse;margin-left:-240px}.lane:nth-child(3){animation-duration:68s}
 @keyframes lane{to{transform:translateX(-50%)}}
