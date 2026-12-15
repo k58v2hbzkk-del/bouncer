@@ -1,0 +1,9 @@
+{
+  "name": "bouncer",
+  "version": "1.0.0",
+  "description": "The check every AI trade passes first: Jupiter quote vs CoinGecko market price, pool depth and the token mint on Solana. ALLOW, WARN or BLOCK, every reason sourced.",
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "mcp": "node mcp.mjs" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

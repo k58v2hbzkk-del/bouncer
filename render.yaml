@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bouncer
+    runtime: node
+    plan: free
+    buildCommand: "echo no build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: SOLANA_RPC_URL
+        sync: false
