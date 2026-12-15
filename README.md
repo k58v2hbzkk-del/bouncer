@@ -12,6 +12,10 @@ Built for the **AI Agents** track of Long Tail, the CoinGecko API × Superteam h
 - **Demo agent:** a trading agent that runs on its own 24/7 and may only trade through Bouncer (practice money)
 - **For agents:** a REST endpoint and an MCP tool (`check_swap`)
 
+| Home | Live agent (real data) | Every check, sourced (real data) |
+|---|---|---|
+| ![home](docs/home.png) | ![live agent](docs/live-agent.png) | ![checks](docs/checks.png) |
+
 ## Who it's for
 
 - **Builders of AI trading agents** (Solana Agent Kit, Eliza, Claude/Cursor with MCP, custom bots): one call before every swap.
